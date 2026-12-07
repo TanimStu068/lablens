@@ -29,7 +29,7 @@ jobs:
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # pnpm is installed *before* Node is set up. `setup-node` needs to find
       # the pnpm executable to work out where the dependency cache lives, so
@@ -38,10 +38,10 @@ jobs:
       # The pnpm version comes from the `packageManager` field in
       # package.json, so the workflow and the repository cannot disagree.
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: 'pnpm'
