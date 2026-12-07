@@ -105,6 +105,10 @@ Every capture below is the real application, running against the seeded demo
 classroom. Reproduce them with `pnpm dev` and
 `pnpm --filter @lablens/server seed:demo`.
 
+For a written walk-through of the same material — the problem, the features,
+the hint ladder, privacy, the evaluation numbers and the limitations — see
+the [project overview PDF](docs/LabLens_Project_Overview.pdf).
+
 | View                      | What it shows                                                                                                                                       |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Student dashboard**     | The student's lab attempts, newest first, filtered by student id. <br>![Student dashboard](docs/screenshots/student-dashboard.png)                  |
