@@ -1,0 +1,74 @@
+{
+  "name": "@lablens/cli",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "The lablens command-line recorder — record a lab session, get hints, see your progress",
+  "keywords": [
+    "lablens",
+    "cli",
+    "education",
+    "lab",
+    "mentor",
+    "recorder"
+  ],
+  "license": "MIT",
+  "author": "LabLens",
+  "homepage": "https://github.com/lablens/lablens#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lablens/lablens.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/lablens/lablens/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js"
+    },
+    "./doctor": {
+      "types": "./dist/doctor.d.ts",
+      "import": "./dist/doctor.js"
+    },
+    "./init": {
+      "types": "./dist/init.d.ts",
+      "import": "./dist/init.js"
+    }
+  },
+  "bin": {
+    "lablens": "./dist/bin/lablens.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/ensure-bin-executable.mjs dist/bin/lablens.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm build",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@lablens/shared": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2"
+  }
+}

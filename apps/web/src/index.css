@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * The theme tokens.
+ *
+ * The light theme is the default; the dark theme is applied by the `dark`
+ * class on `<html>`. Every component reads the semantic tokens rather than a
+ * raw colour, so switching themes is a single class change on the root.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --canvas: 248 250 252;
+    --canvas-subtle: 241 245 249;
+    --canvas-raised: 255 255 255;
+
+    --surface: 255 255 255;
+    --surface-raised: 255 255 255;
+    --surface-sunken: 248 250 252;
+
+    --line: 226 232 240;
+    --line-strong: 203 213 225;
+
+    --ink: 15 23 42;
+    --ink-muted: 71 85 105;
+    --ink-faint: 148 163 184;
+
+    --brand: 79 70 229;
+    --brand-soft: 238 242 255;
+    --brand-ink: 67 56 202;
+
+    --good: 22 163 74;
+    --good-soft: 240 253 244;
+
+    --warn: 217 119 6;
+    --warn-soft: 255 251 235;
+
+    --bad: 220 38 38;
+    --bad-soft: 254 242 242;
+
+    --info: 2 132 199;
+    --info-soft: 240 249 255;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --canvas: 8 11 18;
+    --canvas-subtle: 13 17 26;
+    --canvas-raised: 18 23 34;
+
+    --surface: 17 22 32;
+    --surface-raised: 23 29 41;
+    --surface-sunken: 11 15 23;
+
+    --line: 39 47 62;
+    --line-strong: 55 65 84;
+
+    --ink: 226 232 240;
+    --ink-muted: 148 163 184;
+    --ink-faint: 100 116 139;
+
+    --brand: 129 140 248;
+    --brand-soft: 30 32 68;
+    --brand-ink: 165 180 252;
+
+    --good: 74 222 128;
+    --good-soft: 12 44 30;
+
+    --warn: 251 191 36;
+    --warn-soft: 58 40 10;
+
+    --bad: 248 113 113;
+    --bad-soft: 62 22 22;
+
+    --info: 56 189 248;
+    --info-soft: 10 42 60;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* A visible, consistent focus ring in both themes. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand/70 ring-offset-2 ring-offset-canvas;
+  }
+
+  ::selection {
+    @apply bg-brand/25;
+  }
+
+  /* The scrollbars follow the theme rather than the operating system. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full border-[3px] border-solid border-transparent bg-line-strong bg-clip-content;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* The card: the dashboard's one repeated container. */
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .card-header {
+    @apply flex items-start justify-between gap-4 border-b border-line px-5 py-4;
+  }
+
+  .card-title {
+    @apply text-sm font-semibold tracking-tight text-ink;
+  }
+
+  .card-subtitle {
+    @apply mt-0.5 text-xs text-ink-muted;
+  }
+
+  /* The badge: a small label for a status. */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-2xs font-medium uppercase tracking-wide;
+  }
+
+  /* The button, in its three weights. */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:bg-canvas-subtle disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply border-transparent bg-brand text-white hover:bg-brand/90;
+  }
+
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-canvas-subtle;
+  }
+
+  .btn-icon {
+    @apply h-9 w-9 p-0;
+  }
+
+  /* The keyboard shortcut key. */
+  .kbd {
+    @apply inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded border border-line bg-canvas-subtle px-1.5 font-mono text-2xs text-ink-muted;
+  }
+
+  /* The section label above a group of content. */
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-[0.12em] text-ink-faint;
+  }
+}
+
+/*
+ * Reduced motion.
+ *
+ * A student who has asked their operating system for less motion should not
+ * be given transitions, animations or smooth scrolling — the interface has
+ * to work without them, so they are removed rather than merely shortened.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

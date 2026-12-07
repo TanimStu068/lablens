@@ -1,0 +1,58 @@
+# Continuous integration for LabLens.
+#
+# The suite runs with no secrets and no network access to any model
+# provider: the AI-backed tests use the mock client, and the evaluation
+# harness runs its mechanical stages offline. A pull request from a fork
+# therefore gets the same result as a run on the main branch, and nothing
+# in this workflow needs access to a repository secret.
+
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+# A new push to the same branch supersedes the run in flight.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      # The pnpm version comes from the `packageManager` field in
+      # package.json, so the workflow and the repository cannot disagree.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      # The lockfile is committed, so the install is reproducible and does not
+      # resolve anything new. `--frozen-lockfile` fails the build if the
+      # lockfile and the manifests have drifted apart.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build

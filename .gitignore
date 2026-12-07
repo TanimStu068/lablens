@@ -1,0 +1,57 @@
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local configuration & secrets — never commit
+.env
+.env.*
+!.env.example
+.lablens/
+config.local.json
+*.local.json
+
+# Keys, certificates and private material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Runtime data
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+data/
+logs/
+*.log
+lablens-data/
+
+# Recorder output — a real student's transcript never lands in the repository
+*.jsonl
+sessions/
+recordings/
+
+# Generated reports and PDFs from real sessions
+reports/
+*.pdf
+
+# Local preview scratch space
+.tmp-preview/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Build output
+.eslintcache

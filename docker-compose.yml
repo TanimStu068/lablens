@@ -1,0 +1,67 @@
+# LabLens, running as containers.
+#
+#   docker compose up --build
+#
+# The dashboard is then on http://localhost:8080 and the API on
+# http://localhost:4317.
+#
+# The tokens below are development tokens. Change them before putting this in
+# front of students — the server reads them from the environment and refuses
+# to start without them.
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    image: lablens/server:local
+    restart: unless-stopped
+    environment:
+      # The server binds to every interface inside the container so that the
+      # published port can reach it.
+      LABLENS_SERVER_HOST: 0.0.0.0
+      LABLENS_SERVER_PORT: '4317'
+      LABLENS_DATABASE_PATH: /data/lablens.sqlite
+      # Development tokens. Replace them for anything real.
+      LABLENS_STUDENT_TOKEN: ${LABLENS_STUDENT_TOKEN:-student-dev-token}
+      LABLENS_INSTRUCTOR_TOKEN: ${LABLENS_INSTRUCTOR_TOKEN:-instructor-dev-token}
+      # The AI is off unless a key is supplied. The server works without one:
+      # the mentor falls back to its rules and the reports are written by the
+      # verification path rather than by a model.
+      PUKU_AI_API_KEY: ${PUKU_AI_API_KEY:-}
+      LABLENS_LOG_LEVEL: ${LABLENS_LOG_LEVEL:-info}
+    ports:
+      - '${LABLENS_SERVER_PORT:-4317}:4317'
+    volumes:
+      # The database lives on a volume, so the data survives a rebuild.
+      - lablens-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4317/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: lablens/web:local
+    restart: unless-stopped
+    environment:
+      # The dashboard asks for its API address at build time, so this is a
+      # build argument rather than a runtime one. The default is the same
+      # origin the nginx proxy serves, which needs no CORS.
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    ports:
+      - '${LABLENS_WEB_PORT:-8080}:80'
+    depends_on:
+      server:
+        condition: service_healthy
+
+volumes:
+  lablens-data:

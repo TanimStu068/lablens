@@ -1,0 +1,29 @@
+# Normalise line endings on checkout, commit as LF.
+* text=auto
+
+# Files that must stay LF even on Windows checkouts.
+*.sh text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+
+# Binary files — never line-ending normalised.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.sqlite binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Lockfiles: keep them exactly as written.
+pnpm-lock.yaml -diff linguist-generated=true
