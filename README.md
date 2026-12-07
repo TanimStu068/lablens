@@ -101,16 +101,18 @@ through what happens next.
 
 ## Screenshots
 
-> Placeholders — replace with real captures of the running app.
+Every capture below is the real application, running against the seeded demo
+classroom. Reproduce them with `pnpm dev` and
+`pnpm --filter @lablens/server seed:demo`.
 
-| View                      | What it shows                                                                                                                                         |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Student dashboard**     | The session timeline, the current step, and the coaching panel with the latest hint. <br>![Student dashboard](docs/screenshots/student-dashboard.png) |
-| **Live coaching**         | A hint arriving over the WebSocket while the student works. <br>![Live coaching](docs/screenshots/live-coaching.png)                                  |
-| **Drift view**            | Where the session diverged from the reference solution, step by step. <br>![Drift view](docs/screenshots/drift-view.png)                              |
-| **End-of-session report** | The verified report, with every claim traced back to the log. <br>![Report](docs/screenshots/report.png)                                              |
-| **Instructor overview**   | The whole class, who is stuck, and on what. <br>![Instructor overview](docs/screenshots/instructor-overview.png)                                      |
-| **Common mistakes**       | Which mistakes the class keeps making, clustered. <br>![Common mistakes](docs/screenshots/common-mistakes.png)                                        |
+| View                      | What it shows                                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Student dashboard**     | The student's lab attempts, newest first, filtered by student id. <br>![Student dashboard](docs/screenshots/student-dashboard.png)                  |
+| **Live coaching**         | The session timeline, the current step, and the coaching panel with the latest annotation. <br>![Live coaching](docs/screenshots/live-coaching.png) |
+| **Drift view**            | Where the session diverged from the reference solution, step by step. <br>![Drift view](docs/screenshots/drift-view.png)                            |
+| **End-of-session report** | The verified report, with every claim traced back to the log. <br>![Report](docs/screenshots/report.png)                                            |
+| **Instructor overview**   | The whole class, who is stuck, and on what. <br>![Instructor overview](docs/screenshots/instructor-overview.png)                                    |
+| **Common mistakes**       | Which mistakes the class keeps making, clustered. <br>![Common mistakes](docs/screenshots/common-mistakes.png)                                      |
 
 ---
 
