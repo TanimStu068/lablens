@@ -14,6 +14,7 @@
     "pretest": "pnpm --filter @lablens/shared build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "prelint": "pnpm --filter @lablens/shared build && pnpm --filter @lablens/ai build",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
