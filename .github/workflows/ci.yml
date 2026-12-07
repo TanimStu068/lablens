@@ -31,16 +31,20 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      # pnpm is installed *before* Node is set up. `setup-node` needs to find
+      # the pnpm executable to work out where the dependency cache lives, so
+      # the order matters: installing it afterwards fails the job.
+      #
+      # The pnpm version comes from the `packageManager` field in
+      # package.json, so the workflow and the repository cannot disagree.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'pnpm'
-
-      # The pnpm version comes from the `packageManager` field in
-      # package.json, so the workflow and the repository cannot disagree.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
 
       # The lockfile is committed, so the install is reproducible and does not
       # resolve anything new. `--frozen-lockfile` fails the build if the
