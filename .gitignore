@@ -38,9 +38,12 @@ lablens-data/
 sessions/
 recordings/
 
-# Generated reports and PDFs from real sessions
+# Generated reports and PDFs from real sessions. The project overview PDF is
+# hand-written documentation and is deliberately tracked, so it is excluded
+# from this rule.
 reports/
 *.pdf
+!docs/*.pdf
 
 # Local preview scratch space
 .tmp-preview/
