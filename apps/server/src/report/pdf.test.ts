@@ -104,7 +104,12 @@ describe('renderPdf — the report as a PDF', () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+    // Chrome has to start, load, and render. That is comfortably under five
+    // seconds on a warm machine, but a cold CI runner — with a browser that
+    // has never been launched — can take longer. The renderer is not what is
+    // being tested here, so the default timeout would fail the test for the
+    // speed of the machine rather than the correctness of the code.
+  }, 60_000);
 
   it('reports a clear error when Chrome is missing', async () => {
     await expect(
